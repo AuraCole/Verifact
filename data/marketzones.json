@@ -1,0 +1,40 @@
+[
+  {
+    "_id": "4aa73401-958a-4ac4-8bac-095c964adbe1",
+    "zoneId": "MKT-LAGOS-001",
+    "name": "Balogun Market — Lagos Island",
+    "state": "Lagos",
+    "city": "Lagos Island",
+    "center": {
+      "type": "Point",
+      "coordinates": [
+        3.3947,
+        6.4541
+      ]
+    },
+    "radiusMeters": 500,
+    "projectId": "6d5cc3d7-149a-4514-b941-6fa8cc67dda9",
+    "isActive": true,
+    "createdAt": "2026-04-18T06:19:39.303Z",
+    "updatedAt": "2026-04-18T06:19:39.303Z"
+  },
+  {
+    "_id": "fc00ed5d-3141-42c3-9229-5ed1f8d9ae82",
+    "zoneId": "MKT-LAGOS-002",
+    "name": "Oyingbo Market — Lagos Mainland",
+    "state": "Lagos",
+    "city": "Ebute-Metta",
+    "center": {
+      "type": "Point",
+      "coordinates": [
+        3.3894,
+        6.4698
+      ]
+    },
+    "radiusMeters": 500,
+    "projectId": "6d5cc3d7-149a-4514-b941-6fa8cc67dda9",
+    "isActive": true,
+    "createdAt": "2026-04-18T06:19:39.309Z",
+    "updatedAt": "2026-04-18T06:19:39.309Z"
+  }
+]

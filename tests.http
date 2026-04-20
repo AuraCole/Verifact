@@ -1,0 +1,377 @@
+# VeriFakt API — REST Client Test Suite
+# Install VS Code extension: "REST Client" by Huachao Mao (humao.rest-client)
+# Then click "Send Request" above any ### block to run it
+#
+# SETUP:  1. Start the server:  cmd /c node src/server.js
+#         2. Run the seed:      cmd /c node src/seeders/seed.js
+#         3. Update @token below after running the Login request
+
+@baseUrl = http://localhost:5000/api/v1
+@deviceId = test-device-001-verifakt
+@token = PASTE_TOKEN_HERE_AFTER_LOGIN
+
+
+###############################################################################
+# ─── 0. HEALTH CHECK ────────────────────────────────────────────────────────
+###############################################################################
+
+### Health Check
+GET http://localhost:5000/health
+
+
+###############################################################################
+# ─── 1. AUTH ────────────────────────────────────────────────────────────────
+###############################################################################
+
+### 1a. Login — Promoter (copy the token from response → paste into @token above)
+# @name loginPromoter
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+X-Device-ID: {{deviceId}}
+
+{
+  "promoterId": "PRO-001",
+  "password": "Promoter@1234"
+}
+
+
+### 1b. Login — Admin
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+X-Device-ID: admin-device-999
+
+{
+  "promoterId": "ADM-001",
+  "password": "Admin@1234"
+}
+
+
+### 1c. Login — Supervisor
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+X-Device-ID: sup-device-111
+
+{
+  "promoterId": "SUP-001",
+  "password": "Supervisor@1234"
+}
+
+
+### 1d. Login FAIL — wrong password (expect 401)
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+X-Device-ID: {{deviceId}}
+
+{
+  "promoterId": "PRO-001",
+  "password": "wrongpassword"
+}
+
+
+### 1e. Concurrent login FAIL — same ID, different device (expect 409)
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+X-Device-ID: different-device-XYZ
+
+{
+  "promoterId": "PRO-001",
+  "password": "Promoter@1234"
+}
+
+
+### 1f. Logout
+POST {{baseUrl}}/auth/logout
+Authorization: Bearer {{token}}
+X-Device-ID: {{deviceId}}
+
+
+###############################################################################
+# ─── 2. PROMOTER PROFILE ────────────────────────────────────────────────────
+###############################################################################
+
+### 2a. Get my profile
+GET {{baseUrl}}/promoters/me
+Authorization: Bearer {{token}}
+X-Device-ID: {{deviceId}}
+
+
+###############################################################################
+# ─── 3. ZONE — GPS GEOFENCE VALIDATION ─────────────────────────────────────
+###############################################################################
+
+### 3a. Validate GPS — IN ZONE (Balogun Market, expect withinZone: true)
+POST {{baseUrl}}/zones/MKT-LAGOS-001/validate
+Authorization: Bearer {{token}}
+X-Device-ID: {{deviceId}}
+Content-Type: application/json
+
+{
+  "lat": 6.4541,
+  "lng": 3.3947
+}
+
+
+### 3b. Validate GPS — OUT OF ZONE (expect withinZone: false, ~15km away)
+POST {{baseUrl}}/zones/MKT-LAGOS-001/validate
+Authorization: Bearer {{token}}
+X-Device-ID: {{deviceId}}
+Content-Type: application/json
+
+{
+  "lat": 6.5244,
+  "lng": 3.3792
+}
+
+
+###############################################################################
+# ─── 4. ASSIGNMENTS ─────────────────────────────────────────────────────────
+###############################################################################
+
+### 4a. Get today's assignment (returns assignmentId — copy it below)
+# @name getAssignment
+GET {{baseUrl}}/assignments/today
+Authorization: Bearer {{token}}
+X-Device-ID: {{deviceId}}
+
+
+# ─── IMPORTANT: copy the assignment _id from the response above ─────────────
+@assignmentId = PASTE_ASSIGNMENT_ID_HERE
+
+
+### 4b. Check-in — IN ZONE (geofence pass, expect 200 + "Check-in successful")
+POST {{baseUrl}}/assignments/{{assignmentId}}/check-in
+Authorization: Bearer {{token}}
+X-Device-ID: {{deviceId}}
+Content-Type: application/json
+
+{
+  "lat": 6.4541,
+  "lng": 3.3947,
+  "accuracyMeters": 8
+}
+
+
+### 4c. Check-in FAIL — OUT OF ZONE (expect 403 "Out of bounds")
+POST {{baseUrl}}/assignments/{{assignmentId}}/check-in
+Authorization: Bearer {{token}}
+X-Device-ID: {{deviceId}}
+Content-Type: application/json
+
+{
+  "lat": 6.5244,
+  "lng": 3.3792
+}
+
+
+### 4d. Lock Stock — with Supervisor PIN 1234 (expect 200 + stockLockedAt set)
+POST {{baseUrl}}/assignments/{{assignmentId}}/lock-stock
+Authorization: Bearer {{token}}
+X-Device-ID: {{deviceId}}
+Content-Type: application/json
+
+{
+  "supervisorId": "SUP-001",
+  "supervisorPin": "1234",
+  "stockList": [
+    {
+      "itemId": "RWRD-CAP",
+      "itemName": "Branded Cap",
+      "category": "reward",
+      "unit": "piece",
+      "allocatedQty": 50
+    },
+    {
+      "itemId": "PROD-SACHET-200ML",
+      "itemName": "Sachet Water 200ml",
+      "category": "sales",
+      "unit": "pack",
+      "allocatedQty": 100
+    }
+  ]
+}
+
+
+### 4e. Lock Stock FAIL — wrong supervisor PIN (expect 401)
+POST {{baseUrl}}/assignments/{{assignmentId}}/lock-stock
+Authorization: Bearer {{token}}
+X-Device-ID: {{deviceId}}
+Content-Type: application/json
+
+{
+  "supervisorId": "SUP-001",
+  "supervisorPin": "9999",
+  "stockList": [
+    { "itemId": "RWRD-CAP", "itemName": "Branded Cap", "category": "reward", "allocatedQty": 50 }
+  ]
+}
+
+
+### 4f. Record Engagement — valid (expect 201 + remainingQty: 49)
+POST {{baseUrl}}/assignments/{{assignmentId}}/engagements
+Authorization: Bearer {{token}}
+X-Device-ID: {{deviceId}}
+Content-Type: application/json
+
+{
+  "customerName": "Ada Okonkwo",
+  "customerPhone": "08099887766",
+  "otpVerifiedAt": "2026-04-18T08:30:00.000Z",
+  "salesItem": "PROD-SACHET-200ML",
+  "salesQty": 2,
+  "rewardItem": "RWRD-CAP",
+  "rewardQty": 1,
+  "photoUrl": "https://example.com/photos/test.jpg",
+  "gps": {
+    "lat": 6.4541,
+    "lng": 3.3947,
+    "accuracyMeters": 8
+  },
+  "clientCreatedAt": "2026-04-18T08:29:50.000Z"
+}
+
+
+### 4g. Engagement FAIL — invalid phone number (expect 422)
+POST {{baseUrl}}/assignments/{{assignmentId}}/engagements
+Authorization: Bearer {{token}}
+X-Device-ID: {{deviceId}}
+Content-Type: application/json
+
+{
+  "customerName": "Test User",
+  "customerPhone": "12345",
+  "rewardItem": "RWRD-CAP",
+  "rewardQty": 1,
+  "gps": { "lat": 6.4541, "lng": 3.3947 }
+}
+
+
+### 4h. Engagement — GPS OUT OF ZONE (expect 201 but isFlagged: true)
+POST {{baseUrl}}/assignments/{{assignmentId}}/engagements
+Authorization: Bearer {{token}}
+X-Device-ID: {{deviceId}}
+Content-Type: application/json
+
+{
+  "customerName": "Chidi Obi",
+  "customerPhone": "08011223344",
+  "rewardItem": "RWRD-CAP",
+  "rewardQty": 1,
+  "gps": {
+    "lat": 6.5244,
+    "lng": 3.3792
+  }
+}
+
+
+### 4i. Deduct Stock manually
+PATCH {{baseUrl}}/assignments/{{assignmentId}}/deduct-stock
+Authorization: Bearer {{token}}
+X-Device-ID: {{deviceId}}
+Content-Type: application/json
+
+{
+  "itemId": "RWRD-CAP",
+  "qty": 5
+}
+
+
+### 4j. Deduct Stock FAIL — insufficient stock (request more than remaining)
+PATCH {{baseUrl}}/assignments/{{assignmentId}}/deduct-stock
+Authorization: Bearer {{token}}
+X-Device-ID: {{deviceId}}
+Content-Type: application/json
+
+{
+  "itemId": "RWRD-CAP",
+  "qty": 9999
+}
+
+
+### 4k. Sync pending engagements
+POST {{baseUrl}}/assignments/{{assignmentId}}/sync
+Authorization: Bearer {{token}}
+X-Device-ID: {{deviceId}}
+
+
+###############################################################################
+# ─── 5. ADMIN ENDPOINTS ─────────────────────────────────────────────────────
+# Use Admin token — log in as ADM-001 above and paste that token here
+###############################################################################
+
+@adminToken = PASTE_ADMIN_TOKEN_HERE
+
+### 5a. List all users
+GET {{baseUrl}}/admin/users
+Authorization: Bearer {{adminToken}}
+X-Device-ID: admin-device-999
+
+
+### 5b. List promoters only
+GET {{baseUrl}}/admin/users?role=promoter&page=1&limit=10
+Authorization: Bearer {{adminToken}}
+X-Device-ID: admin-device-999
+
+
+### 5c. Create new promoter account
+POST {{baseUrl}}/admin/users
+Authorization: Bearer {{adminToken}}
+X-Device-ID: admin-device-999
+Content-Type: application/json
+
+{
+  "promoterId": "PRO-099",
+  "name": "Test Promoter",
+  "phone": "08077889900",
+  "role": "promoter",
+  "password": "TestPass@123"
+}
+
+
+### 5d. Create new supervisor account
+POST {{baseUrl}}/admin/users
+Authorization: Bearer {{adminToken}}
+X-Device-ID: admin-device-999
+Content-Type: application/json
+
+{
+  "promoterId": "SUP-099",
+  "name": "Test Supervisor",
+  "phone": "08012345699",
+  "role": "supervisor",
+  "password": "TestPass@123",
+  "supervisorPin": "4321"
+}
+
+
+### 5e. List projects
+GET {{baseUrl}}/admin/projects
+Authorization: Bearer {{adminToken}}
+X-Device-ID: admin-device-999
+
+
+### 5f. List zones
+GET {{baseUrl}}/zones
+Authorization: Bearer {{adminToken}}
+X-Device-ID: admin-device-999
+
+
+###############################################################################
+# ─── 6. SECURITY CHECKS ─────────────────────────────────────────────────────
+###############################################################################
+
+### 6a. No token (expect 401)
+GET {{baseUrl}}/promoters/me
+
+### 6b. No X-Device-ID header (expect 400)
+GET {{baseUrl}}/promoters/me
+Authorization: Bearer {{token}}
+
+### 6c. Wrong X-Device-ID (expect 403)
+GET {{baseUrl}}/assignments/today
+Authorization: Bearer {{token}}
+X-Device-ID: wrong-device-id-hacker
+
+### 6d. Promoter accessing admin route (expect 403)
+GET {{baseUrl}}/admin/users
+Authorization: Bearer {{token}}
+X-Device-ID: {{deviceId}}

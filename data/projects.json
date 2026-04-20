@@ -1,0 +1,41 @@
+[
+  {
+    "_id": "6d5cc3d7-149a-4514-b941-6fa8cc67dda9",
+    "projectId": "PRJ-LAGOSQ22026",
+    "name": "Lagos Q2 2026 Field Activation",
+    "brand": "VeriBrand",
+    "description": "Q2 field marketing activation across Lagos Island and Mainland markets.",
+    "startDate": "2026-04-01T00:00:00.000Z",
+    "endDate": "2026-06-30T00:00:00.000Z",
+    "managedBy": "0e8ee032-4e1d-4e2e-954f-4ee23b5a1560",
+    "isActive": true,
+    "catalogue": [
+      {
+        "itemId": "PROD-SACHET-200ML",
+        "name": "Sachet Water 200ml (Pack)",
+        "category": "sales",
+        "unit": "pack"
+      },
+      {
+        "itemId": "PROD-BOTTLE-500ML",
+        "name": "Bottle Water 500ml",
+        "category": "sales",
+        "unit": "bottle"
+      },
+      {
+        "itemId": "RWRD-CAP",
+        "name": "Branded Cap",
+        "category": "reward",
+        "unit": "piece"
+      },
+      {
+        "itemId": "RWRD-BAG",
+        "name": "Branded Tote Bag",
+        "category": "reward",
+        "unit": "piece"
+      }
+    ],
+    "createdAt": "2026-04-18T06:19:39.299Z",
+    "updatedAt": "2026-04-18T06:19:39.299Z"
+  }
+]
