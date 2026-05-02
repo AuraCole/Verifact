@@ -8,12 +8,12 @@
     "passwordHash": "$2a$12$K76jSlYxNKWEa5XrJx7YpO33SkO73HzJMh5A3Tb3pWScNGiJfFG/q",
     "supervisorPinHash": null,
     "isActive": true,
-    "activeDeviceId": "admin-device-999",
-    "activeDeviceLockedAt": "2026-05-01T03:43:16.118Z",
-    "lastLoginAt": "2026-05-01T03:43:16.118Z",
+    "activeDeviceId": "web-admin-dashboard-001",
+    "activeDeviceLockedAt": "2026-05-02T22:21:55.135Z",
+    "lastLoginAt": "2026-05-02T22:21:55.135Z",
     "lastLoginIp": "::1",
     "createdAt": "2026-05-01T03:43:07.705Z",
-    "updatedAt": "2026-05-01T03:43:16.118Z"
+    "updatedAt": "2026-05-02T22:21:55.135Z"
   },
   {
     "_id": "9122fc5c-1fe1-44dc-aa29-1aea262490cb",
