@@ -2,6 +2,7 @@
 
 const Assignment = require('../models/Assignment');
 const User       = require('../models/User');
+const Otp        = require('../models/Otp');
 const { checkGeofence } = require('../utils/haversine');
 
 /* ─── Helpers ──────────────────────────────────────────────────────── */
@@ -240,6 +241,32 @@ async function addEngagement(assignmentId, promoterObjectId, engagementData) {
     throw Object.assign(new Error('Stock must be locked before recording engagements.'), { statusCode: 400 });
   }
 
+  // Idempotency check: if transactionId exists and was already recorded, return it without changes.
+  if (engagementData.transactionId) {
+    const existing = assignment.engagements.find(e => e.transactionId === engagementData.transactionId);
+    if (existing) {
+      const rewardItem = assignment.stockList.find(s => s.itemId === engagementData.rewardItem);
+      return {
+        engagement: existing,
+        remainingQty: rewardItem ? (rewardItem.allocatedQty - rewardItem.issuedQty) : 0,
+        idempotentReturn: true
+      };
+    }
+  }
+
+  // Validate OTP
+  if (engagementData.customerPhone) {
+    // In strict mode, we require a verified OTP within the last e.g. 60 minutes
+    const recentVerifiedOtp = await Otp.findOne({
+      phone: engagementData.customerPhone,
+      verifiedAt: { $ne: null }
+    });
+
+    if (!recentVerifiedOtp) {
+      throw Object.assign(new Error(`Phone number ${engagementData.customerPhone} has not been verified via OTP.`), { statusCode: 400 });
+    }
+  }
+
   // Auto-deduct reward stock
   const rewardItem = assignment.stockList.find((s) => s.itemId === engagementData.rewardItem);
   if (!rewardItem) {
@@ -272,6 +299,23 @@ async function addEngagement(assignmentId, promoterObjectId, engagementData) {
     if (distanceMeters > zone.radiusMeters) {
       isFlagged  = true;
       flagReason = `GPS variance of ${distanceMeters}m exceeds allowed radius of ${zone.radiusMeters}m.`;
+    }
+  }
+
+  // Fraud check: Duplicate phone number across the campaign (project)
+  if (engagementData.customerPhone) {
+    const campaignAssignments = await Assignment.find({ project: assignment.project });
+    let phoneExists = false;
+    for (const a of campaignAssignments) {
+      if (a.engagements && a.engagements.some(e => e.customerPhone === engagementData.customerPhone)) {
+        phoneExists = true;
+        break;
+      }
+    }
+    if (phoneExists) {
+      isFlagged = true;
+      const dupReason = 'Duplicate phone number detected across campaign.';
+      flagReason = flagReason ? `${flagReason} | ${dupReason}` : dupReason;
     }
   }
 
@@ -325,6 +369,39 @@ async function syncEngagements(assignmentId, promoterObjectId) {
   return { syncedCount };
 }
 
+/**
+ * Sync offline engagements in bulk.
+ * Receives an array of engagements taken offline and processes them.
+ */
+async function syncBulkEngagements(assignmentId, promoterObjectId, engagementsArray) {
+  if (!Array.isArray(engagementsArray)) {
+    throw Object.assign(new Error('Payload must be an array of engagements.'), { statusCode: 400 });
+  }
+
+  const results = {
+    successful: 0,
+    failed: 0,
+    errors: []
+  };
+
+  for (let i = 0; i < engagementsArray.length; i++) {
+    const data = engagementsArray[i];
+    try {
+      await addEngagement(assignmentId, promoterObjectId, data);
+      results.successful++;
+    } catch (err) {
+      results.failed++;
+      results.errors.push({
+        index: i,
+        phone: data.customerPhone,
+        error: err.message
+      });
+    }
+  }
+
+  return results;
+}
+
 module.exports = {
   getTodayAssignment,
   getAssignmentById,
@@ -333,4 +410,5 @@ module.exports = {
   deductStock,
   addEngagement,
   syncEngagements,
+  syncBulkEngagements,
 };

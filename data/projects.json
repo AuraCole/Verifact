@@ -1,13 +1,13 @@
 [
   {
-    "_id": "6d5cc3d7-149a-4514-b941-6fa8cc67dda9",
+    "_id": "e40b4baa-6612-4cce-8da1-404098b424f0",
     "projectId": "PRJ-LAGOSQ22026",
     "name": "Lagos Q2 2026 Field Activation",
     "brand": "VeriBrand",
     "description": "Q2 field marketing activation across Lagos Island and Mainland markets.",
     "startDate": "2026-04-01T00:00:00.000Z",
     "endDate": "2026-06-30T00:00:00.000Z",
-    "managedBy": "0e8ee032-4e1d-4e2e-954f-4ee23b5a1560",
+    "managedBy": "9122fc5c-1fe1-44dc-aa29-1aea262490cb",
     "isActive": true,
     "catalogue": [
       {
@@ -35,7 +35,7 @@
         "unit": "piece"
       }
     ],
-    "createdAt": "2026-04-18T06:19:39.299Z",
-    "updatedAt": "2026-04-18T06:19:39.299Z"
+    "createdAt": "2026-05-01T03:43:13.139Z",
+    "updatedAt": "2026-05-01T03:43:13.139Z"
   }
 ]

@@ -10,7 +10,7 @@ const PORT = parseInt(process.env.PORT || '5000', 10);
 
 async function startServer() {
   // 1. Initialize file-based DB
-  await initFileStore(['users', 'projects', 'marketzones', 'assignments']);
+  await initFileStore(['users', 'projects', 'marketzones', 'assignments', 'otps']);
 
   // 2. Connect to Redis (gracefully degrades on failure)
   await connectRedis();

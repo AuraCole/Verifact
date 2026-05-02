@@ -30,4 +30,7 @@ router.post('/:id/engagements', assignCtrl.addEngagement);
 // POST /api/v1/assignments/:id/sync
 router.post('/:id/sync', assignCtrl.syncAssignment);
 
+// POST /api/v1/assignments/:id/sync-bulk
+router.post('/:id/sync-bulk', assignCtrl.syncBulk);
+
 module.exports = router;

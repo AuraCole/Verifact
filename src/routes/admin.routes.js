@@ -30,4 +30,14 @@ router.post('/projects', adminCtrl.createProject);
 // GET  /api/v1/admin/projects
 router.get('/projects', adminCtrl.listProjects);
 
+// ── Dashboard & Reporting ───────────────────────────────
+// GET /api/v1/admin/dashboard/stats
+router.get('/dashboard/stats', adminCtrl.getDashboardStats);
+
+// GET /api/v1/admin/engagements
+router.get('/engagements', adminCtrl.listEngagements);
+
+// GET /api/v1/admin/engagements/export
+router.get('/engagements/export', adminCtrl.exportEngagements);
+
 module.exports = router;

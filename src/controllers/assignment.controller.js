@@ -37,6 +37,7 @@ const deductSchema = z.object({
 });
 
 const engagementSchema = z.object({
+  transactionId:   z.string().optional(),
   customerName:    z.string().trim().min(1, 'Customer name is required'),
   customerPhone:   z
     .string()
@@ -202,4 +203,23 @@ async function syncAssignment(req, res, next) {
   }
 }
 
-module.exports = { getTodayAssignment, getAssignment, checkIn, lockStock, deductStock, addEngagement, syncAssignment };
+/**
+ * POST /api/v1/assignments/:id/sync-bulk
+ * Body: { engagements: [] }
+ */
+async function syncBulk(req, res, next) {
+  try {
+    const { engagements } = req.body;
+    if (!engagements || !Array.isArray(engagements)) {
+      return error(res, 400, 'Must provide an engagements array.');
+    }
+
+    const result = await assignmentService.syncBulkEngagements(req.params.id, req.user.id, engagements);
+    return success(res, 200, `Bulk sync complete. ${result.successful} successful, ${result.failed} failed.`, result);
+  } catch (err) {
+    if (err.statusCode) return error(res, err.statusCode, err.message);
+    next(err);
+  }
+}
+
+module.exports = { getTodayAssignment, getAssignment, checkIn, lockStock, deductStock, addEngagement, syncAssignment, syncBulk };

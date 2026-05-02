@@ -1,29 +1,99 @@
 [
   {
-    "_id": "7632eab4-22cf-413e-9a6a-1f506a05210f",
-    "promoter": "faed218a-58d7-4085-b69e-93326f91c3cd",
-    "supervisor": "31ba619c-fd26-48df-bb31-d4a086e52dc2",
-    "marketZone": "4aa73401-958a-4ac4-8bac-095c964adbe1",
-    "project": "6d5cc3d7-149a-4514-b941-6fa8cc67dda9",
-    "shiftDate": "2026-04-18T00:00:00.000Z",
-    "status": "pending",
-    "stockList": [],
-    "stockLockedAt": null,
-    "stockLockedBy": null,
-    "checkInAt": null,
+    "_id": "0db6edb0-38d2-4300-9eeb-92c3e7c6607a",
+    "promoter": "41bea55d-2f67-4a50-bad0-06cce8919540",
+    "supervisor": "6d34b876-c7e8-4bba-acc6-3280254a3413",
+    "marketZone": {
+      "_id": "d5b0a52f-5d31-4d37-b56d-3b40ad7f22fa",
+      "zoneId": "MKT-LAGOS-001",
+      "name": "Balogun Market — Lagos Island",
+      "center": {
+        "type": "Point",
+        "coordinates": [
+          3.3947,
+          6.4541
+        ]
+      },
+      "radiusMeters": 500
+    },
+    "project": "e40b4baa-6612-4cce-8da1-404098b424f0",
+    "shiftDate": "2026-05-01T00:00:00.000Z",
+    "status": "active",
+    "stockList": [
+      {
+        "itemId": "PROD-WATER",
+        "itemName": "Water",
+        "category": "sales",
+        "unit": "piece",
+        "allocatedQty": 100,
+        "issuedQty": 0
+      },
+      {
+        "itemId": "RWRD-CAP",
+        "itemName": "Cap",
+        "category": "reward",
+        "unit": "piece",
+        "allocatedQty": 50,
+        "issuedQty": 2
+      }
+    ],
+    "stockLockedAt": "2026-05-01T03:43:15.151Z",
+    "stockLockedBy": "6d34b876-c7e8-4bba-acc6-3280254a3413",
+    "checkInAt": "2026-05-01T03:43:14.440Z",
     "checkOutAt": null,
-    "checkInGps": null,
-    "engagements": [],
-    "createdAt": "2026-04-18T06:19:39.314Z",
-    "updatedAt": "2026-04-18T06:19:39.314Z"
+    "checkInGps": {
+      "lat": 6.4541,
+      "lng": 3.3947,
+      "accuracyMeters": null
+    },
+    "engagements": [
+      {
+        "transactionId": "tx-1777606995223",
+        "customerName": "Test Customer",
+        "customerPhone": "08099887766",
+        "salesItem": "PROD-WATER",
+        "salesQty": 2,
+        "rewardItem": "RWRD-CAP",
+        "rewardQty": 1,
+        "gps": {
+          "lat": 6.4541,
+          "lng": 3.3947
+        },
+        "gpsVarianceMeters": 0,
+        "isFlagged": false,
+        "flagReason": null,
+        "status": "pending_sync",
+        "clientCreatedAt": "2026-05-01T03:43:15.235Z"
+      },
+      {
+        "transactionId": "tx-dup-1777606995299",
+        "customerName": "Test Customer 2",
+        "customerPhone": "08099887766",
+        "salesItem": "PROD-WATER",
+        "salesQty": 1,
+        "rewardItem": "RWRD-CAP",
+        "rewardQty": 1,
+        "gps": {
+          "lat": 6.4541,
+          "lng": 3.3947
+        },
+        "gpsVarianceMeters": 0,
+        "isFlagged": true,
+        "flagReason": "Duplicate phone number detected across campaign.",
+        "status": "pending_sync",
+        "clientCreatedAt": "2026-05-01T03:43:15.308Z"
+      }
+    ],
+    "createdAt": "2026-05-01T03:43:13.158Z",
+    "updatedAt": "2026-05-01T03:43:15.308Z"
   },
   {
-    "_id": "5c5dc1e5-6663-474a-90f5-7d96594f77e7",
-    "promoter": "12d823fe-686f-4519-b037-9c2a08d2ba27",
-    "supervisor": "31ba619c-fd26-48df-bb31-d4a086e52dc2",
-    "marketZone": "4aa73401-958a-4ac4-8bac-095c964adbe1",
-    "project": "6d5cc3d7-149a-4514-b941-6fa8cc67dda9",
-    "shiftDate": "2026-04-18T00:00:00.000Z",
+    "_id": "0f6645fa-bd7f-4864-b724-f44100827d43",
+    "promoter": "2d5f52ca-fb2e-430f-9144-b4bc257fed38",
+    "supervisor": "6d34b876-c7e8-4bba-acc6-3280254a3413",
+    "marketZone": "d5b0a52f-5d31-4d37-b56d-3b40ad7f22fa",
+    "project": "e40b4baa-6612-4cce-8da1-404098b424f0",
+    "shiftDate": "2026-05-01T00:00:00.000Z",
     "status": "pending",
     "stockList": [],
     "stockLockedAt": null,
@@ -32,16 +102,16 @@
     "checkOutAt": null,
     "checkInGps": null,
     "engagements": [],
-    "createdAt": "2026-04-18T06:19:39.317Z",
-    "updatedAt": "2026-04-18T06:19:39.317Z"
+    "createdAt": "2026-05-01T03:43:13.183Z",
+    "updatedAt": "2026-05-01T03:43:13.183Z"
   },
   {
-    "_id": "e0e79da9-2821-40b4-921e-ff20e28f1673",
-    "promoter": "1bff0f64-c166-48e1-9818-4e7f8c6eef90",
-    "supervisor": "eec23edf-6704-403b-b05e-e0f7ed2b99dd",
-    "marketZone": "fc00ed5d-3141-42c3-9229-5ed1f8d9ae82",
-    "project": "6d5cc3d7-149a-4514-b941-6fa8cc67dda9",
-    "shiftDate": "2026-04-18T00:00:00.000Z",
+    "_id": "9d8a2ff6-43e7-40a5-aa5e-979c1ed1e94e",
+    "promoter": "f589d4a9-a80e-419b-8917-c3447879cfda",
+    "supervisor": "e4fe4909-772b-4430-b1fd-a94c676a2478",
+    "marketZone": "67bb391b-8085-48ee-bafc-c2753fbeb818",
+    "project": "e40b4baa-6612-4cce-8da1-404098b424f0",
+    "shiftDate": "2026-05-01T00:00:00.000Z",
     "status": "pending",
     "stockList": [],
     "stockLockedAt": null,
@@ -50,16 +120,16 @@
     "checkOutAt": null,
     "checkInGps": null,
     "engagements": [],
-    "createdAt": "2026-04-18T06:19:39.320Z",
-    "updatedAt": "2026-04-18T06:19:39.320Z"
+    "createdAt": "2026-05-01T03:43:13.230Z",
+    "updatedAt": "2026-05-01T03:43:13.230Z"
   },
   {
-    "_id": "281a45ae-11c7-4377-8ebb-fb8ee639e4ee",
-    "promoter": "a63269ac-0ae9-414a-b16d-e470a7e68070",
-    "supervisor": "eec23edf-6704-403b-b05e-e0f7ed2b99dd",
-    "marketZone": "fc00ed5d-3141-42c3-9229-5ed1f8d9ae82",
-    "project": "6d5cc3d7-149a-4514-b941-6fa8cc67dda9",
-    "shiftDate": "2026-04-18T00:00:00.000Z",
+    "_id": "88a9374d-bee6-4b32-bc7c-05309f66f6b2",
+    "promoter": "eff7056b-22a8-4c9e-9b96-9f3d7905eeec",
+    "supervisor": "e4fe4909-772b-4430-b1fd-a94c676a2478",
+    "marketZone": "67bb391b-8085-48ee-bafc-c2753fbeb818",
+    "project": "e40b4baa-6612-4cce-8da1-404098b424f0",
+    "shiftDate": "2026-05-01T00:00:00.000Z",
     "status": "pending",
     "stockList": [],
     "stockLockedAt": null,
@@ -68,7 +138,7 @@
     "checkOutAt": null,
     "checkInGps": null,
     "engagements": [],
-    "createdAt": "2026-04-18T06:19:39.323Z",
-    "updatedAt": "2026-04-18T06:19:39.323Z"
+    "createdAt": "2026-05-01T03:43:13.256Z",
+    "updatedAt": "2026-05-01T03:43:13.256Z"
   }
 ]

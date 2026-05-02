@@ -16,6 +16,8 @@ const promoterRoutes   = require('./routes/promoter.routes');
 const assignmentRoutes = require('./routes/assignment.routes');
 const zoneRoutes       = require('./routes/zone.routes');
 const adminRoutes      = require('./routes/admin.routes');
+const otpRoutes        = require('./routes/otp.routes');
+const uploadRoutes     = require('./routes/upload.routes');
 
 const app = express();
 
@@ -31,6 +33,10 @@ app.use(cors({
 app.use(morgan(process.env.NODE_ENV === 'production' ? 'combined' : 'dev'));
 app.use(express.json({ limit: '2mb' }));         // 2 MB limit for photo payloads
 app.use(express.urlencoded({ extended: true }));
+
+/* ─── Static files (for uploads) ──────────────────────────────────── */
+const path = require('path');
+app.use('/uploads', express.static(path.join(process.cwd(), 'data', 'uploads')));
 
 /* ─── Global rate limiter ─────────────────────────────────────────── */
 app.use('/api', apiRateLimiter);
@@ -53,6 +59,8 @@ app.use(`${API}/promoters`,   promoterRoutes);
 app.use(`${API}/assignments`, assignmentRoutes);
 app.use(`${API}/zones`,       zoneRoutes);
 app.use(`${API}/admin`,       adminRoutes);
+app.use(`${API}/otp`,         otpRoutes);
+app.use(`${API}/upload`,      uploadRoutes);
 
 /* ─── 404 handler ─────────────────────────────────────────────────── */
 app.use((req, res) => {

@@ -375,3 +375,74 @@ X-Device-ID: wrong-device-id-hacker
 GET {{baseUrl}}/admin/users
 Authorization: Bearer {{token}}
 X-Device-ID: {{deviceId}}
+
+
+###############################################################################
+# ─── 7. PHASE 2 (SPRINT 2-5) ENDPOINTS ──────────────────────────────────────
+###############################################################################
+
+### 7a. Send OTP
+POST {{baseUrl}}/otp/send
+Authorization: Bearer {{token}}
+X-Device-ID: {{deviceId}}
+Content-Type: application/json
+
+{
+  "phone": "08099887766"
+}
+
+
+### 7b. Verify OTP (copy code from server console)
+POST {{baseUrl}}/otp/verify
+Authorization: Bearer {{token}}
+X-Device-ID: {{deviceId}}
+Content-Type: application/json
+
+{
+  "phone": "08099887766",
+  "code": "1234"
+}
+
+
+### 7c. Upload Photo (Note: Requires a multipart form. Best tested in Postman/Bruno/curl)
+# Example cURL:
+# curl -X POST -H "Authorization: Bearer <TOKEN>" -H "X-Device-ID: test-device-001-verifakt" -F "photo=@C:\path\to\image.jpg" http://localhost:5000/api/v1/upload/photo
+
+
+### 7d. Bulk Sync (Offline mode)
+POST {{baseUrl}}/assignments/{{assignmentId}}/sync-bulk
+Authorization: Bearer {{token}}
+X-Device-ID: {{deviceId}}
+Content-Type: application/json
+
+{
+  "engagements": [
+    {
+      "customerName": "Offline User 1",
+      "customerPhone": "08011112222",
+      "salesItem": "PROD-SACHET-200ML",
+      "salesQty": 5,
+      "rewardItem": "RWRD-CAP",
+      "rewardQty": 1,
+      "gps": { "lat": 6.4541, "lng": 3.3947 }
+    }
+  ]
+}
+
+
+### 7e. Admin Dashboard Stats
+GET {{baseUrl}}/admin/dashboard/stats
+Authorization: Bearer {{adminToken}}
+X-Device-ID: admin-device-999
+
+
+### 7f. Admin Dashboard Engagements List
+GET {{baseUrl}}/admin/engagements
+Authorization: Bearer {{adminToken}}
+X-Device-ID: admin-device-999
+
+
+### 7g. Admin Dashboard Export CSV
+GET {{baseUrl}}/admin/engagements/export
+Authorization: Bearer {{adminToken}}
+X-Device-ID: admin-device-999

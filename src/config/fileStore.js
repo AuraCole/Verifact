@@ -106,7 +106,8 @@ async function populateDoc(doc, field, selectFields) {
   delete result.passwordHash;
   delete result.supervisorPinHash;
 
-  return { ...doc, [field]: result };
+  doc[field] = result;
+  return doc;
 }
 
 /* ─── Query builder ─────────────────────────────────── */

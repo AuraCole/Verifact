@@ -4,6 +4,7 @@ const { z }              = require('zod');
 const User               = require('../models/User');
 const Assignment         = require('../models/Assignment');
 const Project            = require('../models/Project');
+const dashboardService   = require('../services/dashboard.service');
 const { success, error } = require('../utils/apiResponse');
 
 /* ─── Zod schemas ──────────────────────────────────────────────────── */
@@ -245,4 +246,49 @@ async function listProjects(req, res, next) {
   }
 }
 
-module.exports = { createUser, listUsers, toggleUserActive, createAssignment, createProject, listProjects };
+/**
+ * GET /api/v1/admin/dashboard/stats
+ */
+async function getDashboardStats(req, res, next) {
+  try {
+    const stats = await dashboardService.getCampaignStats();
+    return success(res, 200, 'Dashboard stats fetched.', stats);
+  } catch (err) {
+    next(err);
+  }
+}
+
+/**
+ * GET /api/v1/admin/engagements
+ */
+async function listEngagements(req, res, next) {
+  try {
+    const filters = req.query;
+    const engagements = await dashboardService.getAllEngagements(filters);
+    return success(res, 200, 'Engagements fetched.', engagements);
+  } catch (err) {
+    next(err);
+  }
+}
+
+/**
+ * GET /api/v1/admin/engagements/export
+ */
+async function exportEngagements(req, res, next) {
+  try {
+    const filters = req.query;
+    const csvData = await dashboardService.exportEngagementsToCSV(filters);
+
+    res.header('Content-Type', 'text/csv');
+    res.attachment('engagements_export.csv');
+    return res.send(csvData);
+  } catch (err) {
+    next(err);
+  }
+}
+
+module.exports = { 
+  createUser, listUsers, toggleUserActive, 
+  createAssignment, createProject, listProjects,
+  getDashboardStats, listEngagements, exportEngagements
+};
